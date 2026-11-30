@@ -39,7 +39,6 @@ export const SPEAKERS = [
     topic: 'The NIH Postbac path to a PhD',
     rsvp: 'https://luma.com/29agjygx'
   },
-  { date: 'Oct 29', iso: '2026-10-29', time: '4:00 PM PT', mode: 'In person', status: 'invited' },
   {
     date: 'Nov 5',
     iso: '2026-11-05',
@@ -58,16 +57,15 @@ export const SPEAKERS = [
     mode: 'Remote',
     status: 'confirmed',
     name: 'Dr. Mark Kvarta',
-    topic: 'E/I balance and cortical gamma in treatment-resistant depression',
+    topic: 'Imaging reward circuitry to guide precision ketamine treatment in treatment-resistant depression',
     bio: 'Medical Director and Director of Molecular and Cellular Biomarkers Research in the Experimental Therapeutics and Pathophysiology Branch at the National Institute of Mental Health.',
     rsvp: 'https://luma.com/afsnb6lx'
   },
-  { date: 'Nov 19', iso: '2026-11-19', time: '1:00 PM PT', mode: 'In person', status: 'invited' },
   {
     date: 'Dec 3',
     iso: '2026-12-03',
-    time: '6:30 PM PT',
-    mode: 'In person · USC',
+    time: '4:00 PM PT',
+    mode: 'In person · THH 309K',
     status: 'confirmed',
     name: 'PRAXIS Research Showcase',
     topic: 'Member presentations · Fall 2026 capstone',

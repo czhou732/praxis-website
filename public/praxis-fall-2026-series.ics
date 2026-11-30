@@ -22,14 +22,6 @@ DESCRIPTION:In person. RSVP: https://luma.com/29agjygx
 URL:https://luma.com/29agjygx
 END:VEVENT
 BEGIN:VEVENT
-UID:praxis-2026-10-29@uscpraxis.org
-DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20261029
-DTEND;VALUE=DATE:20261030
-SUMMARY:PRAXIS speaker session (speaker to be announced)
-DESCRIPTION:In person. Details: https://uscpraxis.org/events/
-END:VEVENT
-BEGIN:VEVENT
 UID:praxis-2026-11-05@uscpraxis.org
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261105
@@ -43,17 +35,9 @@ UID:praxis-2026-11-12@uscpraxis.org
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
-SUMMARY:PRAXIS: E/I balance and cortical gamma in treatment-resistant depression (Dr. Mark Kvarta)
+SUMMARY:PRAXIS: Imaging reward circuitry to guide precision ketamine treatment in treatment-resistant depression (Dr. Mark Kvarta)
 DESCRIPTION:Remote. RSVP: https://luma.com/afsnb6lx
 URL:https://luma.com/afsnb6lx
-END:VEVENT
-BEGIN:VEVENT
-UID:praxis-2026-11-19@uscpraxis.org
-DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20261119
-DTEND;VALUE=DATE:20261120
-SUMMARY:PRAXIS speaker session (speaker to be announced)
-DESCRIPTION:In person. Details: https://uscpraxis.org/events/
 END:VEVENT
 BEGIN:VEVENT
 UID:praxis-2026-12-03@uscpraxis.org
@@ -61,7 +45,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:PRAXIS: Member presentations · Fall 2026 capstone (PRAXIS Research Showcase)
-DESCRIPTION:In person · USC. RSVP: https://luma.com/0q7t86v1
+DESCRIPTION:In person · THH 309K. RSVP: https://luma.com/0q7t86v1
 URL:https://luma.com/0q7t86v1
 END:VEVENT
 END:VCALENDAR

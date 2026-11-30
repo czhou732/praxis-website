@@ -21,12 +21,12 @@ export const NAV = [
 ]
 
 // Officers appear on Home and People; research associates only on People.
-// No project or team names here: current research questions stay off the site
-// until they are published. Bios are two lines; originals live in the vault.
+// Bios are two lines; originals live in the vault. Team questions are public
+// (see TEAMS); results stay off the site until each abstract is submitted.
 export const OFFICERS = [
   {
     name: 'Chengdong (Peter) Zhou',
-    role: 'President · Founder',
+    role: 'Founder and Director',
     photo: '/peter-zhou.jpg',
     bio: 'Psychology undergraduate at USC and NIH UGSP Scholar. Works on measures of mood that rely less on patients describing their own symptoms, starting with the voice.',
     funFact: 'Shoots portraits and landscapes on a Fujifilm X-T2 and reads maps for fun. Most wants to see Socotra.',
@@ -49,9 +49,15 @@ export const OFFICERS = [
 ,
   {
     name: 'Johann Herring',
-    role: 'Head of Operations',
+    role: 'Secretary · Head of Operations',
     photo: '/headshots/johann-herring.jpg',
     bio: 'M.S. student in Biomedical Engineering at USC. B.S. in Electrical Engineering, California State University, Bakersfield (2025).'
+  },
+  {
+    name: 'Isadora Vazquez Pinheiro',
+    role: 'Head of Programming',
+    photo: '/headshots/isadora-vazquez-pinheiro.jpg',
+    bio: 'M.S. student in Biomedical Engineering at USC; B.S. in Bioengineering from Stanford. Interested in neural circuits, electrophysiology, and stem cell-based models of neuropsychiatric disease.'
   }
 ]
 
@@ -62,12 +68,6 @@ export const ASSOCIATES = [
     role: 'Research associate',
     photo: '/headshots/allegra-chen.jpg',
     bio: 'Computer Science and Applied Mathematics undergraduate at USC. Built a low-cost fNIRS system for mental health applications; interested in turning computational research into accessible clinical tools.'
-  },
-  {
-    name: 'Isadora Vazquez Pinheiro',
-    role: 'Research associate',
-    photo: '/headshots/isadora-vazquez-pinheiro.jpg',
-    bio: 'M.S. student in Biomedical Engineering at USC; B.S. in Bioengineering from Stanford. Interested in neural circuits, electrophysiology, and stem cell-based models of neuropsychiatric disease.'
   },
   {
     name: 'Yiming (Dora) Xiang',
@@ -111,7 +111,7 @@ export const PILLARS = [
   {
     kicker: 'Projects',
     title: 'Original research',
-    body: 'Applying machine learning to clinical populations. Current work covers vocal biomarker extraction and dopaminergic modeling of anhedonia. Members join an existing project or pitch their own.'
+    body: 'Three member teams work on speech in clinical interviews: segment selection, question types, and the ClinicalWhisper software paper. Members join an existing team or pitch their own.'
   },
   {
     kicker: 'Curriculum',
@@ -125,35 +125,44 @@ export const PILLARS = [
   }
 ]
 
-export const PROJECTS = [
+// Member teams for Fall 2026. Questions and members only: no results are posted
+// until each team has submitted its abstract.
+export const TEAMS = [
   {
-    title: 'Vocal Biomarkers: crossbenching anhedonia',
-    status: 'Active',
-    stage: 1,
-    body: 'Extracting acoustic and semantic biomarkers of anhedonia from spontaneous speech using ClinicalWhisper. By crossbenching anhedonia against computational phenotypes, the next step is integrating large language models with reinforcement learning to model reward-prediction errors in vocal flat affect.',
-    tags: ['LLM + RL', 'Audio processing', 'Clinical data']
+    title: 'Segment selection',
+    body: 'Where the words in a clinical interview and the tone of the voice disagree, and whether that mismatch tracks anhedonia.',
+    lead: 'Meihui (Lily) Wu',
+    members: ['Johann Herring'],
+    status: 'In progress'
   },
   {
-    title: 'ClinicalWhisper',
-    status: 'Preprint → journal',
-    stage: 2,
-    body: 'A speech model adapted for clinical interview audio, and the tool the group is furthest along on building. A preprint was posted to bioRxiv in June 2026; the work is being prepared for peer-reviewed submission alongside continued validation.',
-    tags: ['Speech models', 'Reproducible pipeline', 'Open source'],
+    title: 'Question types',
+    body: 'Whether slower answering in depression is general or specific to questions about positive experiences, and whether it tracks anhedonia more than low mood. A second test asks whether voice-activity timing features improve an existing depression model.',
+    lead: 'Isadora Vazquez Pinheiro',
+    members: ['Yifeng (Allegra) Chen'],
+    status: 'In progress'
+  },
+  {
+    title: 'Software paper',
+    body: 'Preparing ClinicalWhisper, a speech model adapted for clinical interview audio, for the Journal of Open Source Software.',
+    lead: 'Jinghao (Tony) Yu',
+    members: ['Chengdong (Peter) Zhou'],
+    status: 'In preparation',
     links: [
-      { label: 'bioRxiv preprint', href: 'https://www.biorxiv.org/content/10.64898/2026.06.08.728970v1' },
+      { label: 'Archive on Zenodo', href: 'https://doi.org/10.5281/zenodo.20559786' },
       { label: 'Pipeline on GitHub', href: 'https://github.com/czhou732/Clinical-Whisper-Pipeline' }
-    ],
-    citation:
-      'Zhou, C., Wu, M., Xiang, Y., & Itti, L. (2026). Cross-modal benchmarking of acoustic prosody and ventral striatal BOLD for depression-related anhedonia classification: A pre-registered study with the ClinicalWhisper pipeline. bioRxiv. doi:10.64898/2026.06.08.728970'
-  },
-  {
-    title: 'fMRI benchmark analysis',
-    status: 'Ongoing',
-    stage: 1,
-    body: 'A parallel analysis track benchmarking computational phenotypes against functional imaging data, run alongside the voice work.',
-    tags: ['Neuroimaging', 'Benchmarking']
+    ]
   }
 ]
+
+export const STUDY = {
+  title: '90 nights of voice and mood',
+  body: 'One person records their voice every night for 90 nights and rates mood, energy and what to expect tomorrow. The study tests whether the voice follows mood itself or the gap between expected and actual mood. Preregistered on OSF, with no results until the planned analysis points.',
+  investigator: 'Chengdong (Peter) Zhou',
+  dates: 'Nov 17, 2026 to Feb 14, 2027',
+  status: 'Data collection',
+  links: [{ label: 'Registration on OSF', href: 'https://osf.io/ja4ng' }]
+}
 
 export const NEWS = {
   kicker: 'New · Jun 2026',
@@ -179,7 +188,7 @@ export const JOIN = [
   },
   {
     k: 'How',
-    v: 'Fall ’26 applications are closed. The next core-member cycle opens January 2027 for Spring ’27. Follow the series to be notified, or reach us at praxis@uscpraxis.org.'
+    v: 'Spring ’27 applications open Dec 3 and close Jan 8. Questions go to praxis@uscpraxis.org.'
   }
 ]
 
@@ -430,6 +439,13 @@ export const BIB = [
 ]
 
 export const CONFERENCES = [
+  {
+    kind: 'Upcoming',
+    date: 'Dec 3, 2026',
+    venue: 'THH 309K',
+    title: 'PRAXIS Fall 2026 Research Showcase',
+    body: 'Member teams present the work listed above, followed by a discussion with faculty guests. 4 to 5 PM.'
+  },
   {
     kind: 'Presented',
     date: 'Jul 2026',

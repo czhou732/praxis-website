@@ -6,6 +6,24 @@
  */
 export const EVENTS = [
   {
+    date: 'Nov 12, 2026',
+    venue: 'Speaker series · Remote',
+    title: 'Imaging reward circuitry to guide precision ketamine treatment in treatment-resistant depression, with Dr. Mark Kvarta',
+    body: 'Dr. Mark Kvarta is Medical Director and Director of Molecular and Cellular Biomarkers Research in the Experimental Therapeutics and Pathophysiology Branch at the National Institute of Mental Health. Not recorded, at the speaker\u2019s request.'
+  },
+  {
+    date: 'Nov 5, 2026',
+    venue: 'Speaker series · Remote',
+    title: 'From Undergrad to Postdoc: A Career in the Neuroscience of Depression, with Dr. Samika Kumar',
+    body: 'Dr. Samika Kumar is a postdoctoral fellow in the Experimental Therapeutics and Pathophysiology Branch at the National Institute of Mental Health. Her research examines the brain and biological processes involved in depression.'
+  },
+  {
+    date: 'Sep 25, 2026',
+    venue: 'Speaker series · In person',
+    title: 'The NIH Postbac path to a PhD, with Phil Newsome',
+    body: 'Phil Newsome is the PRAXIS graduate advisor and a clinical psychology PhD student at USC.'
+  },
+  {
     date: 'Sep 10, 2026',
     venue: 'Speaker series · Kickoff',
     title: 'Attention and Computational Vision with Dr. Laurent Itti',
