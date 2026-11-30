@@ -57,18 +57,16 @@ export default function Home() {
           <div data-boot>
             <Eyebrow>{SITE.expansion}</Eyebrow>
           </div>
-          <h1 data-boot className="mt-6 max-w-[17ch] font-serif text-[clamp(2.6rem,7vw,5.1rem)] leading-[1.02] tracking-[-0.025em]">
-            From theory into tools that reach patients.
+          <h1 data-boot className="mt-6 max-w-[22ch] font-serif text-[clamp(2.6rem,7vw,5.1rem)] leading-[1.02] tracking-[-0.025em]">
+            PRAXIS, a computational psychiatry research group at USC.
           </h1>
-          <p data-boot className="measure mt-7 text-[1.15rem] leading-[1.6] text-ink-2">{SITE.mission}</p>
-          
           <div data-boot className="mt-12 flex flex-wrap gap-3">
-            <Button href="/events/">Fall 2026 Speaker Series</Button>
-            <Button href="/research/" variant="ghost">Current Research</Button>
+            <Button href="/events/">Showcase, Dec 3</Button>
+            <Button href="/research/" variant="ghost">Research</Button>
           </div>
           {/* Tertiary link — points at the Luma calendar so followers get new
              sessions emailed automatically. Swap to the application form during
-             an active recruitment window (see git for the Fall '26 pattern). */}
+             an active recruitment window. */}
           <p data-boot className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-muted">
             <a
               href={FOLLOW_URL}
@@ -171,7 +169,7 @@ export default function Home() {
         <Reveal>
           <SectionHead num="04" title="Who runs it" id="team" />
           <p className="measure -mt-4 mb-10 text-ink-2">
-            {numberWord(OFFICERS.length)} officers, {numberWord(OFFICERS.length + ASSOCIATES.length).toLowerCase()} researchers,
+            {numberWord(OFFICERS.length)} officers, {numberWord(ASSOCIATES.length).toLowerCase()} research associates,
             and {numberWord(ADVISORS.length).toLowerCase()} advisors.
           </p>
           <div className="grid max-w-[60rem] gap-8 [grid-template-columns:repeat(auto-fill,minmax(13rem,1fr))]">
@@ -221,7 +219,7 @@ export default function Home() {
             ))}
           </ul>
           <p className="scroll-reveal mt-8 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted" style={{ '--sr-delay': '0.4s' }}>
-            <span className="text-cool">Fall '26 applications closed</span> · next cycle opens January 2027 for Spring '27
+            <span className="text-cool">Spring '27 applications</span> · open Dec 3, close Jan 8
           </p>
           <div className="scroll-reveal mt-3 flex flex-wrap gap-3" style={{ '--sr-delay': '0.5s' }}>
             <Button href={FOLLOW_URL} target="_blank" rel="noopener">Follow the series</Button>

@@ -252,8 +252,7 @@ export default function Events() {
           Events
         </h1>
         <p className="measure mt-6 text-[1.15rem] leading-[1.6] text-ink-2">
-          The Fall 2026 speaker series runs September through December, with seven talks. Times
-          and format vary by session. Seats and RSVPs are managed on{' '}
+          The Fall 2026 series runs September through December. Seats and RSVPs are managed on{' '}
           <a
             href={FOLLOW_URL}
             target="_blank"

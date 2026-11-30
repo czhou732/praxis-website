@@ -1,25 +1,20 @@
 import { Layout } from '../components/Layout'
 import { PersonSpotlight } from '../components/PersonSpotlight'
-import { Band, Eyebrow, Reveal, SectionHead } from '../components/ui'
+import { Band, Reveal, SectionHead } from '../components/ui'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { ADVISORS, ASSOCIATES, OFFICERS } from '../data/site'
 
 /* Everyone in one place: officers, research associates, advisors. Home keeps
-   only the officers and links here. No team or project names on this page. */
+   only the officers and links here. */
 export default function People() {
   useScrollReveal()
 
   return (
     <Layout current="/people/">
       <header className="mx-auto w-full max-w-[74rem] px-[clamp(1.25rem,5vw,4rem)] pt-[clamp(3rem,9vw,5.5rem)] pb-[clamp(1rem,3vw,2rem)]">
-        <Eyebrow>People</Eyebrow>
-        <h1 className="mt-5 max-w-[18ch] font-serif text-[clamp(2.3rem,5.5vw,3.8rem)] leading-[1.02] tracking-[-0.025em]">
-          Who does the work
+        <h1 className="m-0 font-serif text-[clamp(2.3rem,5.5vw,3.8rem)] leading-[1.02] tracking-[-0.025em]">
+          People
         </h1>
-        <p className="measure mt-6 text-[1.15rem] leading-[1.6] text-ink-2">
-          PRAXIS is run by students. Officers keep the society going, every member does original
-          research, and two advisors back the work.
-        </p>
       </header>
 
       <Band>
