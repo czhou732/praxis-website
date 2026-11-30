@@ -65,7 +65,7 @@ export const SPEAKERS = [
     date: 'Dec 3',
     iso: '2026-12-03',
     time: '4:00 PM PT',
-    mode: 'In person · HNB 107',
+    mode: 'In person · THH 309K',
     status: 'confirmed',
     name: 'PRAXIS Research Showcase',
     topic: 'Member presentations · Fall 2026 capstone',

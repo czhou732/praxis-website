@@ -442,7 +442,7 @@ export const CONFERENCES = [
   {
     kind: 'Upcoming',
     date: 'Dec 3, 2026',
-    venue: 'HNB 107',
+    venue: 'THH 309K',
     title: 'PRAXIS Fall 2026 Research Showcase',
     body: 'Member teams present the work listed above, followed by a discussion with faculty guests. 4 to 5 PM.'
   },
