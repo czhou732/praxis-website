@@ -156,7 +156,7 @@ export const TEAMS = [
 ]
 
 export const STUDY = {
-  title: '90 nights of voice and mood',
+  title: 'Does Voice Track Emotion Prediction Errors or Mood Level? An Exploratory N-of-1 Intensive Longitudinal Pilot',
   body: 'One person records their voice every night for 90 nights and rates mood, energy and what to expect tomorrow. The study tests whether the voice follows mood itself or the gap between expected and actual mood. Preregistered on OSF, with no results until the planned analysis points.',
   investigator: 'Chengdong (Peter) Zhou',
   dates: 'Nov 17, 2026 to Feb 14, 2027',
