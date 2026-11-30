@@ -22,7 +22,7 @@ function CopyButton({ text, idle, done = 'Copied' }) {
     <button
       type="button"
       onClick={copy}
-      className="cursor-pointer rounded-sm border border-ink/13 bg-transparent px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-ink-2 transition-colors hover:border-cool hover:text-cool"
+      className="cursor-pointer rounded-sm border border-ink/13 bg-transparent px-3 py-1 font-sans text-[0.85rem] tracking-normal text-ink-2 transition-colors hover:border-cool hover:text-cool"
     >
       {copied ? done : idle}
     </button>
@@ -33,7 +33,7 @@ function BibRow({ label, doi, bib }) {
   return (
     <div className="border-t border-ink/6 py-4 first:border-ink/13">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-        <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-2">
+        <span className="font-sans text-[0.85rem] tracking-normal text-ink-2">
           {label}
         </span>
         <div className="flex items-center gap-3">
@@ -41,14 +41,14 @@ function BibRow({ label, doi, bib }) {
             href={`https://doi.org/${doi}`}
             target="_blank"
             rel="noopener"
-            className="font-mono text-[0.62rem] tracking-[0.06em] text-muted hover:text-cool"
+            className="font-sans text-[0.85rem] tracking-normal text-muted hover:text-cool"
           >
             {doi}
           </a>
           <CopyButton text={bib} idle="Copy .bib" />
         </div>
       </div>
-      <pre className="mt-3 overflow-x-auto font-mono text-[0.7rem] leading-[1.7] text-muted">
+      <pre className="mt-3 overflow-x-auto font-sans text-[0.85rem] leading-[1.7] text-muted">
         {bib}
       </pre>
     </div>
@@ -130,7 +130,7 @@ function ModuleGraph() {
                 y={y + 4}
                 textAnchor="end"
                 fill="var(--color-cool)"
-                fontFamily="var(--font-mono)"
+                fontFamily="var(--font-sans)"
                 fontSize="11"
                 letterSpacing="1"
               >
@@ -156,7 +156,7 @@ function ModuleGraph() {
                   x="140"
                   y={readingY[j] + 4}
                   fill="var(--color-muted)"
-                  fontFamily="var(--font-mono)"
+                  fontFamily="var(--font-sans)"
                   fontSize="10"
                 >
                   {r.cite} · {r.topic}
@@ -184,7 +184,7 @@ export default function Syllabus() {
           literature. Nine sessions run across the fall semester.
         </p>
         
-        <div className="mt-8 inline-flex items-center gap-2 rounded-sm border border-cool/30 bg-cool/5 px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.15em] text-cool shadow-[0_0_10px_rgba(110,155,255,0.1)]">
+        <div className="mt-8 inline-flex items-center gap-2 rounded-sm border border-cool/30 bg-cool/5 px-3 py-1.5 font-sans text-[0.85rem] tracking-normal text-cool shadow-[0_0_10px_rgba(110,155,255,0.1)]">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cool opacity-75"></span>
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cool"></span>
@@ -212,7 +212,7 @@ export default function Syllabus() {
             <h3 className="mb-4 font-serif text-[1.2rem] leading-[1.2] tracking-[-0.012em]">
               Rules of Engagement
             </h3>
-            <ol className="space-y-4 font-mono text-[0.8rem] text-muted list-decimal list-inside">
+            <ol className="space-y-4 font-sans text-[0.8rem] text-muted list-decimal list-inside">
               <li>
                 <strong className="text-cool">No Summaries:</strong> Assume everyone has read the paper. Do not read the abstract. Start with the friction point.
               </li>
@@ -239,8 +239,8 @@ export default function Syllabus() {
             {JOURNAL_CLUB.map((jc) => (
               <article key={jc.iso} className="border-t border-ink/13 py-8 first:border-t-0 first:pt-0">
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-cool">{jc.date}</span>
-                  <span className="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted">{jc.time} · {jc.mode}</span>
+                  <span className="font-sans text-[0.85rem] tracking-normal text-cool">{jc.date}</span>
+                  <span className="font-sans text-[0.85rem] tracking-normal text-muted">{jc.time} · {jc.mode}</span>
                   {jc.open
                     ? <Pill tone="ok">Open to all</Pill>
                     : <Pill tone="wait">Members · RSVP in Slack (👍)</Pill>}
@@ -251,10 +251,10 @@ export default function Syllabus() {
                       {jc.title}
                     </h3>
                     <p className="mt-1 mb-0 max-w-[62ch] text-[0.95rem] text-ink-2">
-                      <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-muted">Question · </span>
+                      <span className="font-sans text-[0.85rem] tracking-normal text-muted">Question · </span>
                       {jc.question}
                     </p>
-                    <p className="mt-2 mb-0 max-w-[62ch] font-mono text-[0.72rem] uppercase tracking-[0.1em] text-muted">
+                    <p className="mt-2 mb-0 max-w-[62ch] font-sans text-[0.85rem] tracking-normal text-muted">
                       Presenter · <span className="text-ink-2">{jc.presenter}</span>
                     </p>
                     {jc.open && jc.rsvp && (
@@ -263,7 +263,7 @@ export default function Syllabus() {
                           href={jc.rsvp}
                           target="_blank"
                           rel="noopener"
-                          className="inline-block border border-cool/40 px-4 py-2 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-cool no-underline transition-colors hover:border-cool"
+                          className="inline-block border border-cool/40 px-4 py-2 font-sans text-[0.85rem] tracking-normal text-cool no-underline transition-colors hover:border-cool"
                         >
                           Reserve a seat ↗
                         </a>
@@ -278,7 +278,7 @@ export default function Syllabus() {
               </article>
             ))}
           </div>
-          <p className="mt-8 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-muted">
+          <p className="mt-8 font-sans text-[0.85rem] tracking-normal text-muted">
             Additional Fall '26 sessions are announced ahead of each meeting.
           </p>
         </Reveal>

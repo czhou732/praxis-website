@@ -1,21 +1,19 @@
-import { Reveal } from '../components/ui'
+import { Layout } from '../components/Layout'
+import { CONTAINER, cn } from '../components/ui'
 
 export default function NotFound() {
   return (
-    <div className="relative min-h-[100dvh] w-full overflow-hidden bg-[#06080D] flex flex-col items-center justify-center p-6 selection:bg-cool/30 selection:text-cool">
-      <Reveal>
-        <div className="flex flex-col items-center text-center">
-          {/* TDE Equation */}
-          <div className="mb-16 cursor-default font-serif text-[clamp(2rem,6vw,4.5rem)] italic tracking-wide text-cool/90 drop-shadow-[0_0_30px_rgba(110,155,255,0.4)]">
-            &delta;<sub className="text-[0.5em] not-italic ml-0.5">t</sub> = r<sub className="text-[0.5em] not-italic ml-0.5">t</sub> + &gamma;V(s<sub className="text-[0.5em] not-italic ml-0.5">t+1</sub>) - V(s<sub className="text-[0.5em] not-italic ml-0.5">t</sub>)
-          </div>
-
-          {/* Terminal message */}
-          <div className="font-mono text-[0.85rem] text-muted tracking-widest uppercase">
-            [ State Value Not Found. <a href="/" className="text-cool hover:text-cool/80 transition-colors border-b border-cool/40 pb-0.5 outline-none">Return to origin</a> ]
-          </div>
-        </div>
-      </Reveal>
-    </div>
+    <Layout>
+      <section className={cn(CONTAINER, 'py-24')}>
+        <h1 className="m-0 font-serif text-[clamp(2.6rem,6vw,3.75rem)] font-normal leading-[1.05] tracking-[-0.025em]">
+          Page not found
+        </h1>
+        <p className="mt-6 mb-0 text-[1.1rem] text-ink-2">
+          <a href="/" className="link">
+            Go to the home page
+          </a>
+        </p>
+      </section>
+    </Layout>
   )
 }

@@ -1,233 +1,93 @@
-import { useCallback, useEffect, useRef } from 'react'
 import { Layout } from '../components/Layout'
-import { PsiField } from '../components/PsiField'
-import { Band, Button, Card, CardGrid, Eyebrow, Reveal, SectionHead } from '../components/ui'
-import { ADVISORS, ASSOCIATES, FOLLOW_URL, JOIN, NEWS, NORTH_STAR, PILLARS, OFFICERS, REPOS, SITE } from '../data/site'
-import { PersonCard } from '../components/PersonCard'
-import { useScrollReveal } from '../hooks/useScrollReveal'
+import { CONTAINER, Rail, cn } from '../components/ui'
+import { OFFICERS, SITE, TEAMS } from '../data/site'
+import { SPEAKERS } from '../data/speakers'
+import { longDate } from '../lib/format'
 
-const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
-const numberWord = (n) => WORDS[n] ?? String(n)
+/* Home: the plain-fact headline, what is next, then one short row each for
+   research, events, people and joining. Detail lives on the other pages. */
+const SHOWCASE = SPEAKERS[SPEAKERS.length - 1]
+const RECENT = SPEAKERS.filter((s) => s.status === 'confirmed' && s !== SHOWCASE).slice(-2).reverse()
 
 export default function Home() {
-  const bgRef = useRef(null)
-  const fgRef = useRef(null)
-
-  useScrollReveal()
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    let raf = null
-    const onScroll = () => {
-      const y = window.scrollY
-      if (y > window.innerHeight) return
-      
-      const scrolled = y / window.innerHeight
-      
-      if (bgRef.current) {
-        bgRef.current.style.transform = `translateY(${scrolled * 180}px)`
-      }
-      if (fgRef.current) {
-        fgRef.current.style.transform = `translateY(${scrolled * 60}px)`
-        fgRef.current.style.opacity = Math.max(0, 1 - (scrolled * 1.2))
-      }
-    }
-
-    const handler = () => {
-      if (raf) cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(onScroll)
-    }
-
-    window.addEventListener('scroll', handler, { passive: true })
-    handler()
-
-    return () => {
-      window.removeEventListener('scroll', handler)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [])
-
   return (
     <Layout current="/">
-      <section id="hero" className="relative flex min-h-[min(86dvh,780px)] items-center overflow-hidden bg-[#080B11]">
-        <div ref={bgRef} aria-hidden="true" className="grid-pattern pointer-events-none absolute inset-0 z-0" />
-        <PsiField />
-        <div ref={fgRef} className="relative z-1 mx-auto w-full max-w-[74rem] px-[clamp(1.25rem,5vw,4rem)] py-[clamp(4rem,12vh,8rem)]">
-          <div data-boot>
-            <Eyebrow>{SITE.expansion}</Eyebrow>
-          </div>
-          <h1 data-boot className="mt-6 max-w-[22ch] font-serif text-[clamp(2.6rem,7vw,5.1rem)] leading-[1.02] tracking-[-0.025em]">
-            PRAXIS, a computational psychiatry research group at USC.
-          </h1>
-          <div data-boot className="mt-12 flex flex-wrap gap-3">
-            <Button href="/events/">Showcase, Dec 3</Button>
-            <Button href="/research/" variant="ghost">Research</Button>
-          </div>
-          {/* Tertiary link — points at the Luma calendar so followers get new
-             sessions emailed automatically. Swap to the application form during
-             an active recruitment window. */}
-          <p data-boot className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-muted">
-            <a
-              href={FOLLOW_URL}
-              target="_blank"
-              rel="noopener"
-              className="border-b border-cool/40 pb-0.5 text-cool no-underline transition-colors hover:border-cool"
-            >
-              Get updates when new sessions post <span aria-hidden="true">↗</span>
-            </a>
-          </p>
-        </div>
+      <section className={cn(CONTAINER, 'pt-[clamp(3rem,9vw,6.5rem)] pb-[clamp(3rem,6vw,4.5rem)]')}>
+        <h1 className="m-0 max-w-[19ch] font-serif text-[clamp(2.6rem,6.4vw,4.25rem)] font-normal leading-[1.05] tracking-[-0.025em]">
+          PRAXIS, a computational psychiatry research group at USC.
+        </h1>
+        <p className="mt-10 mb-0 max-w-[40rem] text-[1.1rem] leading-[1.6] text-ink-2">
+          Research Showcase on Thursday, December 3, 4 to 5 PM, in THH 309K.{' '}
+          <a href={SHOWCASE.rsvp} target="_blank" rel="noopener" className="link">
+            Register on Luma
+          </a>
+          .
+        </p>
+        <p className="mt-2.5 mb-0 max-w-[40rem] text-[1.1rem] leading-[1.6] text-ink-2">
+          Applications for Spring 2027 are open December 3 to January 8.
+        </p>
       </section>
 
-      {/* the preprint: one hairline row in the page flow, dated so it never
-          decays the way a NEW badge does */}
-      <div className="mx-auto w-full max-w-[74rem] px-[clamp(1.25rem,5vw,4rem)]">
-        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 pt-7 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">
-          <span className="text-ink-2">Preprint</span>
-          <span>bioRxiv · Jun 2026</span>
-          <span className="text-ink-2">ClinicalWhisper</span>
-          <a
-            href={NEWS.href}
-            target="_blank"
-            rel="noopener"
-            className="border-b border-cool/40 pb-0.5 text-cool no-underline transition-colors hover:border-cool"
-          >
-            {NEWS.linkLabel} ↗
+      <Rail label="Research" id="research">
+        <div className="flex flex-col gap-8">
+          {TEAMS.map((t) => (
+            <div key={t.title}>
+              <div className="font-serif text-[1.5rem] leading-[1.2]">{t.title}</div>
+              <p className="mt-1.5 mb-0 text-ink-2">{t.body}</p>
+              <p className="mt-1.5 mb-0 text-[0.95rem] text-muted">
+                Led by {t.lead}, with {t.members.join(', ')}
+              </p>
+            </div>
+          ))}
+          <a href="/research/" className="link text-[0.95rem]">
+            All research, code and presentations
           </a>
         </div>
-        {/* Podcast dateline — parallel to the preprint line above. Ep. 1 shipped
-           Sep 14 via the Fall '26 speaker series recording pipeline. */}
-        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 pt-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">
-          <span className="text-ink-2">Podcast</span>
-          <span>Sep 2026 · Ep. 1</span>
-          <span className="text-ink-2">Attention &amp; Computational Vision</span>
-          <a
-            href="/podcast/"
-            className="border-b border-cool/40 pb-0.5 text-cool no-underline transition-colors hover:border-cool"
-          >
-            Listen →
+      </Rail>
+
+      <Rail label="Events" id="events">
+        <div className="flex flex-col gap-5">
+          {[SHOWCASE, ...RECENT].map((s) => (
+            <div key={s.iso} className="flex flex-wrap gap-x-6 gap-y-1">
+              <span className="w-[8.5rem] shrink-0 text-muted">{longDate(s.date)}</span>
+              <span className="min-w-0 flex-[1_1_16rem]">
+                {s.name}
+                {s === SHOWCASE && s.mode.includes('·') ? `, ${s.mode.split(' · ')[1]}` : ''}
+              </span>
+            </div>
+          ))}
+          <a href="/events/" className="link text-[0.95rem]">
+            All events
           </a>
         </div>
-      </div>
+      </Rail>
 
-      <Band>
-        <Reveal>
-          <SectionHead num="01" title="The north star" id="north-star" />
-          <p className="measure mb-10 text-[1.15rem] leading-[1.6] text-ink-2 scroll-reveal" style={{ '--sr-delay': '0s' }}>
-            Four things we intend to be true within three years. Everything the group does is
-            measured against them.
-          </p>
-          <ul className="list-none p-0">
-            {NORTH_STAR.map((item, i) => (
-              <li
-                key={item}
-                className="scroll-reveal grid grid-cols-[2.6rem_1fr] items-start gap-4 py-5"
-                style={{ '--sr-delay': `${i * 0.1}s` }}
-              >
-                <span className="pt-1.5 font-mono text-[0.72rem] text-cool">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <p className="m-0 text-ink-2">{item}</p>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </Band>
-
-      <Band>
-        <Reveal>
-          <SectionHead num="02" title="A research group first" id="pillars" />
-          <div className="scroll-reveal flex flex-wrap items-baseline gap-x-4 gap-y-2 pb-9 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-muted" style={{ '--sr-delay': '0s' }}>
-            <a href="/research/#conferences" className="border-b border-transparent pb-0.5 text-muted no-underline transition-colors hover:text-cool">Recent presentations <span aria-hidden="true">→</span></a>
-            <span className="text-ink-2">CPC · USC Symposium · NeuroTech @ UC Berkeley</span>
-          </div>
-          <CardGrid cols={3}>
-            {PILLARS.map((p, i) => (
-              <div key={p.title} className="scroll-reveal" style={{ '--sr-delay': `${i * 0.12}s` }}>
-                <Card kicker={p.kicker} title={p.title} body={p.body} />
-              </div>
-            ))}
-          </CardGrid>
-        </Reveal>
-      </Band>
-
-      <Band>
-        <Reveal>
-          <SectionHead num="03" title="Open source" id="code" />
-          <CardGrid cols={2}>
-            {REPOS.map((r, i) => (
-              <div key={r.href} className="scroll-reveal" style={{ '--sr-delay': `${i * 0.15}s` }}>
-                <Card kicker={r.kicker} title={r.title} body={r.body} href={r.href} />
-              </div>
-            ))}
-          </CardGrid>
-        </Reveal>
-      </Band>
-
-      <Band>
-        <Reveal>
-          <SectionHead num="04" title="Who runs it" id="team" />
-          <p className="measure -mt-4 mb-10 text-ink-2">
-            {numberWord(OFFICERS.length)} officers, {numberWord(ASSOCIATES.length).toLowerCase()} research associates,
-            and {numberWord(ADVISORS.length).toLowerCase()} advisors.
-          </p>
-          <div className="grid max-w-[60rem] gap-8 [grid-template-columns:repeat(auto-fill,minmax(13rem,1fr))]">
-            {OFFICERS.map((m, i) => (
-              <PersonCard key={m.name} member={m} index={i} />
-            ))}
-          </div>
-          <a
-            href="/people/"
-            className="mt-10 inline-flex items-baseline gap-2 border-b border-cool/40 pb-0.5 font-mono text-[0.78rem] tracking-[0.05em] text-cool no-underline transition-colors hover:border-cool"
-          >
-            Meet everyone <span aria-hidden="true">→</span>
+      <Rail label="People" id="people">
+        <div className="flex flex-col gap-3.5">
+          {OFFICERS.map((p) => (
+            <div key={p.slug} className="flex flex-wrap gap-x-6 gap-y-0.5">
+              <a href={`/people/${p.slug}/`} className="w-[14.5rem] shrink-0 text-ink no-underline hover:underline">
+                {p.name}
+              </a>
+              <span className="text-muted">{p.role}</span>
+            </div>
+          ))}
+          <a href="/people/" className="link mt-2 text-[0.95rem]">
+            Photos, research associates and advisors
           </a>
-        </Reveal>
-      </Band>
+        </div>
+      </Rail>
 
-      <Band>
-        <Reveal>
-          <SectionHead num="05" title="Join" id="join" />
-          <ul className="list-none p-0 max-w-[46rem]">
-            {JOIN.map((row, i) => (
-              <li
-                key={row.k}
-                className="scroll-reveal grid grid-cols-[3.4rem_1fr] items-baseline gap-5 py-5"
-                style={{ '--sr-delay': `${i * 0.08}s` }}
-              >
-                <span className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-cool">
-                  {row.k}
-                </span>
-                <p className="m-0 text-ink-2">
-                  {row.linkAnchor && row.v.includes(row.linkAnchor) ? (
-                    <>
-                      {row.v.split(row.linkAnchor)[0]}
-                      <a
-                        href={row.linkHref}
-                        className="text-cool underline decoration-cool/40 underline-offset-4 hover:decoration-cool"
-                      >
-                        {row.linkAnchor}
-                      </a>
-                      {row.v.split(row.linkAnchor)[1]}
-                    </>
-                  ) : (
-                    row.v
-                  )}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="scroll-reveal mt-8 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted" style={{ '--sr-delay': '0.4s' }}>
-            <span className="text-cool">Spring '27 applications</span> · open Dec 3, close Jan 8
-          </p>
-          <div className="scroll-reveal mt-3 flex flex-wrap gap-3" style={{ '--sr-delay': '0.5s' }}>
-            <Button href={FOLLOW_URL} target="_blank" rel="noopener">Follow the series</Button>
-            <Button href={`mailto:${SITE.contact}?subject=Joining%20PRAXIS`} variant="ghost">Get in touch</Button>
-          </div>
-        </Reveal>
-      </Band>
-
+      <Rail label="Join" id="join">
+        <p className="m-0 max-w-[40rem] text-ink-2">
+          PRAXIS is open to undergraduate and graduate students interested in computational
+          psychiatry. Spring 2027 applications are open December 3 to January 8. Questions go to{' '}
+          <a href={`mailto:${SITE.contact}?subject=Joining%20PRAXIS`} className="link">
+            {SITE.contact}
+          </a>
+          .
+        </p>
+      </Rail>
     </Layout>
   )
 }

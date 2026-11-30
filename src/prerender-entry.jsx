@@ -10,6 +10,8 @@ import Syllabus from './pages/Syllabus'
 import Events from './pages/Events'
 import Podcast from './pages/Podcast'
 import People from './pages/People'
+import Profile from './pages/Profile'
+import { PEOPLE } from './data/site'
 
 export const ROUTES = {
   'index.html': Home,
@@ -18,5 +20,8 @@ export const ROUTES = {
   'syllabus/index.html': Syllabus,
   'events/index.html': Events,
   'podcast/index.html': Podcast,
-  'people/index.html': People
+  'people/index.html': People,
+  ...Object.fromEntries(
+    PEOPLE.map((p) => [`people/${p.slug}/index.html`, () => <Profile slug={p.slug} />])
+  )
 }

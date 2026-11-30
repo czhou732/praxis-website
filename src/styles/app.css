@@ -2,44 +2,26 @@
 
 /* ============================================================
    PRAXIS design tokens.
-   Committed to a single dark theme: the subject is signal and
-   instrumentation, and the mark is white-on-black.
-   @theme also emits these as :root custom properties, which the
-   canvas components read at runtime.
+   One dark theme, flat ground, one link colour. Newsreader for
+   titles, Public Sans for everything else. No animation.
    ============================================================ */
 
 @theme {
-  --color-ground: #080B11;
-  --color-surface: #0E141D;
-  --color-surface-2: #151D28;
+  --color-ground: #0C1016;
+  --color-surface: #121823;
+  --color-surface-2: #161C26;
 
-  --color-ink: #E9EDF4;
-  --color-ink-2: #AEB9C9;
-  --color-muted: #6F7C90;
+  --color-ink: #ECEFF4;
+  --color-ink-2: #C9D1DC;
+  --color-muted: #9BA6B6;
 
-  /* a diverging pair, the way an activation map reads */
-  --color-cool: #6E9BFF;
-  --color-warm: #FF7F6B;
-
-  --color-good: #4FC79B;
-  --color-hold: #D9AE52;
+  --color-cool: #8FB2FF;
+  --color-warm: #FF9B88;
+  --color-good: #6FD3AC;
+  --color-hold: #E2BD6B;
 
   --font-serif: "Newsreader", ui-serif, "Iowan Old Style", Georgia, serif;
-  --font-sans: "IBM Plex Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-}
-
-@layer base {
-  .font-mono {
-    font-variant-numeric: tabular-nums;
-  }
-  
-  /* Impeccable A11y: Unobtrusive but clear focus rings */
-  :focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--color-ground), 0 0 0 4px var(--color-cool);
-    border-radius: 2px;
-  }
+  --font-sans: "Public Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {
@@ -48,10 +30,11 @@
   }
 
   body {
+    margin: 0;
     background-color: var(--color-ground);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 16.5px;
+    font-size: 17px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -69,17 +52,13 @@
   h3 {
     text-wrap: balance;
   }
+
+  a {
+    text-underline-offset: 3px;
+  }
 }
 
 @layer utilities {
-  .hairline {
-    border-color: color-mix(in srgb, var(--color-ink) 13%, transparent);
-  }
-
-  .hairline-2 {
-    border-color: color-mix(in srgb, var(--color-ink) 6%, transparent);
-  }
-
   .measure {
     max-width: 66ch;
   }
@@ -88,229 +67,19 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Measurement grid behind the hero. Masked to a soft ellipse so it reads as
-     depth under the mark rather than as a tiled background. */
-  .grid-pattern {
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px);
-    background-size: 58px 58px;
-    mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 78%);
-  }
-}
-
-/* ---------- impeccable: scroll parallax ---------- */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    #hero .grid-pattern {
-      animation: parallax-bg linear both;
-      animation-timeline: scroll();
-      animation-range: 0vh 100dvh;
-    }
-    
-    #hero .relative.z-1 {
-      animation: parallax-fg linear both;
-      animation-timeline: scroll();
-      animation-range: 0vh 100dvh;
-    }
-  }
-}
-
-@keyframes parallax-bg {
-  to { transform: translateY(180px); }
-}
-
-@keyframes parallax-fg {
-  to { transform: translateY(60px); opacity: 0.1; }
-}
-
-@keyframes team-rise {
-  0% { opacity: 0; transform: translateY(30px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes eq {
-  0%, 100% { height: 4px; }
-  50% { height: 16px; }
-}
-.animate-eq-1 { animation: eq 0.9s ease-in-out infinite; }
-.animate-eq-2 { animation: eq 0.9s ease-in-out infinite 0.2s; }
-.animate-eq-3 { animation: eq 0.9s ease-in-out infinite 0.4s; }
-.animate-eq-4 { animation: eq 0.9s ease-in-out infinite 0.1s; }
-
-/* We bind the stagger animation to the Reveal component's data-revealed state implicitly 
-   by selecting the team links when they appear */
-[data-revealed="true"] .group\/roster > a {
-  animation: team-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--card-i, 0) * 120ms);
-}
-
-/* ---------- view transitions ---------- */
-
-@view-transition {
-  navigation: auto;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .vt-nav {
-    view-transition-name: site-nav;
+  /* Inline text link: blue, underlined on hover. */
+  .link {
+    color: var(--color-cool);
+    text-decoration: none;
   }
 
-  .vt-mark {
-    view-transition-name: psi-mark;
-  }
-}
-
-/* ---------- status readouts ---------- */
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.status-dot-cool {
-  background: var(--color-cool);
-  animation: status-pulse 2.4s ease-in-out infinite;
-}
-
-.status-dot-hold {
-  background: var(--color-hold);
-  animation: status-pulse 2.4s ease-in-out infinite;
-}
-
-.status-dot-good {
-  background: var(--color-good);
-}
-
-@keyframes status-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.25;
-  }
-}
-
-/* ---------- load fade-in ----------
-   html.boot is set by an inline script before paint on every page. [data-boot]
-   elements hold below their resting position; after hydration, Layout adds
-   .boot-in with a short stagger. The inline script force-removes html.boot
-   after 1.4s, so a hydration failure can never leave the page invisible, and
-   a no-JS prerender shows everything. No overlay: the page itself fades in. */
-
-html.boot [data-boot] {
-  opacity: 0;
-  transform: translateY(14px);
-}
-
-html.boot [data-boot].boot-in {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* fade only — no travel */
-  html.boot [data-boot] {
-    transform: none;
-  }
-}
-
-/* ---------- scroll reveal ----------
-   The hidden state applies only under html.js, set by an inline script before
-   paint. A prerendered page whose JavaScript never runs shows everything. */
-
-@layer components {
-  html.js .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
-  }
-
-  html.js .reveal[data-shown="true"] {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Where scroll-driven animations exist, the view() timeline replaces the
-   IntersectionObserver entirely — the reveal runs with zero JavaScript.
-   The observer stays as the fallback in ui.jsx for everything else. */
-@supports (animation-timeline: view()) {
-  html.js .reveal {
-    transition: none;
-    animation: reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 55%;
-  }
-
-}
-
-@keyframes reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
+  .link:hover {
+    text-decoration: underline;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  html.js .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    animation: none;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ---------- Apple-style scroll reveal ----------
-   Individual elements use .scroll-reveal with --sr-delay for stagger.
-   JS adds .sr-visible when element enters viewport. */
-html.js .scroll-reveal {
-  opacity: 0;
-  transform: translateY(28px) scale(0.97);
-  filter: blur(4px);
-  transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0s),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0s),
-    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0s);
-}
-
-html.js .scroll-reveal.sr-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.js .scroll-reveal {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
   }
 }
