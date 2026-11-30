@@ -20,69 +20,171 @@ export const NAV = [
   { href: '/people/', label: 'People' }
 ]
 
-// Officers appear on Home and People; research associates only on People.
-// Bios are two lines; originals live in the vault. Team questions are public
-// (see TEAMS); results stay off the site until each abstract is submitted.
+// Everyone with a page of their own. Bios are two lines; originals live in the
+// vault. Questions are public (see TEAMS); results stay off the site until each
+// abstract is submitted. Email appears only where the person has asked for it.
+const PREPRINT_URL = 'https://www.biorxiv.org/content/10.64898/2026.06.08.728970v1'
+const PREPRINT_TITLE =
+  'Cross-modal benchmarking of acoustic prosody and ventral striatal BOLD for depression-related anhedonia classification'
+const DOPAMINERGIC_VOICE =
+  'The Dopaminergic Voice: Comparing Acoustic Prosody and Ventral Striatal Activation as Biomarkers for Anhedonia'
+
 export const OFFICERS = [
   {
+    slug: 'peter-zhou',
     name: 'Chengdong (Peter) Zhou',
     role: 'Founder and Director',
     photo: '/peter-zhou.jpg',
     bio: 'Psychology undergraduate at USC and NIH UGSP Scholar. Works on measures of mood that rely less on patients describing their own symptoms, starting with the voice.',
-    funFact: 'Shoots portraits and landscapes on a Fujifilm X-T2 and reads maps for fun. Most wants to see Socotra.',
-    href: 'https://www.linkedin.com/in/chengdong-zhou/'
+    work: [
+      {
+        title: 'Does Voice Track Emotion Prediction Errors or Mood Level? An Exploratory N-of-1 Intensive Longitudinal Pilot',
+        body: 'A preregistered study in one participant, running November 17, 2026 to February 14, 2027.',
+        links: [{ label: 'Registration on OSF', href: 'https://osf.io/ja4ng' }]
+      },
+      {
+        title: 'Software paper',
+        body: 'Preparing ClinicalWhisper for the Journal of Open Source Software, with Jinghao (Tony) Yu.'
+      }
+    ],
+    papers: [
+      {
+        title: PREPRINT_TITLE,
+        meta: 'Zhou, Wu, Xiang and Itti. Preprint on bioRxiv, 2026. Poster at the Computational Psychiatry Conference, July 2026',
+        href: PREPRINT_URL
+      },
+      {
+        title: DOPAMINERGIC_VOICE,
+        meta: 'Poster with Dora Xiang and Lily Wu. Undergraduate symposium, April 2026'
+      }
+    ],
+    outside: 'Shoots portraits and landscapes on a Fujifilm X-T2 and reads maps for fun. Most wants to see Socotra.',
+    contact: {
+      email: 'czhou732@usc.edu',
+      website: 'https://chengdongzhou.com',
+      linkedin: 'https://www.linkedin.com/in/chengdong-zhou/'
+    }
   },
   {
+    slug: 'lily-wu',
     name: 'Meihui (Lily) Wu',
-    role: 'Vice President · Research lead',
+    role: 'Vice President',
     photo: '/lily-wu.jpg',
     bio: 'Applied Mathematics and Cognitive Science undergraduate at USC, working on nonverbal signal engineering and human interaction modeling. Hosts the PRAXIS podcast and journal club.',
-    funFact: 'Loves roller coasters, the more thrilling the better.',
-    href: 'https://www.linkedin.com/in/meihui-lily-wu/'
+    work: [
+      {
+        title: 'Segment selection',
+        body: 'Where the words in a clinical interview and the tone of the voice disagree, and whether that mismatch tracks anhedonia. Team lead, with Johann Herring.'
+      }
+    ],
+    papers: [
+      {
+        title: PREPRINT_TITLE,
+        meta: 'Zhou, Wu, Xiang and Itti. Preprint on bioRxiv, 2026',
+        href: PREPRINT_URL
+      },
+      { title: DOPAMINERGIC_VOICE, meta: 'Poster with Dora Xiang. NeuroTech @ Berkeley, May 2026' },
+      {
+        title: DOPAMINERGIC_VOICE,
+        meta: 'Poster with Peter Zhou and Dora Xiang. Undergraduate symposium, April 2026'
+      }
+    ],
+    outside: 'Loves roller coasters, the more thrilling the better.',
+    contact: { linkedin: 'https://www.linkedin.com/in/meihui-lily-wu/' }
   },
   {
+    slug: 'christopher-carr',
     name: 'Christopher Carr',
-    role: 'Treasurer · Head of growth',
+    role: 'Treasurer, Head of Growth',
     photo: '/headshots/chris-carr.jpg',
-    bio: 'Undergraduate at USC studying Applied and Computational Mathematics and Business Administration. Interested in technology, entrepreneurship, finance, and interdisciplinary research.'
-  }
-,
-  {
-    name: 'Johann Herring',
-    role: 'Secretary · Head of Operations',
-    photo: '/headshots/johann-herring.jpg',
-    bio: 'M.S. student in Biomedical Engineering at USC. B.S. in Electrical Engineering, California State University, Bakersfield (2025).'
+    bio: 'Undergraduate at USC studying Applied and Computational Mathematics and Business Administration. Interested in technology, entrepreneurship, finance, and interdisciplinary research.',
+    duties: 'Manages the budget, funding requests, reimbursements and outside grants. Also a member of the software team.'
   },
   {
+    slug: 'johann-herring',
+    name: 'Johann Herring',
+    role: 'Secretary, Head of Operations',
+    photo: '/headshots/johann-herring.jpg',
+    bio: 'M.S. student in Biomedical Engineering at USC. B.S. in Electrical Engineering, California State University, Bakersfield (2025).',
+    work: [
+      {
+        title: 'Segment selection',
+        body: 'Where the words in a clinical interview and the tone of the voice disagree, and whether that mismatch tracks anhedonia. Member, with Meihui (Lily) Wu.'
+      }
+    ],
+    duties: "Keeps the weekly meeting recaps and the group's data-access and training records."
+  },
+  {
+    slug: 'isadora-vazquez-pinheiro',
     name: 'Isadora Vazquez Pinheiro',
     role: 'Head of Programming',
     photo: '/headshots/isadora-vazquez-pinheiro.jpg',
-    bio: 'M.S. student in Biomedical Engineering at USC; B.S. in Bioengineering from Stanford. Interested in neural circuits, electrophysiology, and stem cell-based models of neuropsychiatric disease.'
+    bio: 'M.S. student in Biomedical Engineering at USC; B.S. in Bioengineering from Stanford. Interested in neural circuits, electrophysiology, and stem cell-based models of neuropsychiatric disease.',
+    work: [
+      {
+        title: 'Question types',
+        body: 'Whether slower answering in depression is general or specific to questions about positive experiences, and whether it tracks anhedonia more than low mood. A second test asks whether voice-activity timing features improve an existing depression model. Team lead, with Yifeng (Allegra) Chen.'
+      }
+    ],
+    duties: 'Runs the speaker series: promotion for each talk, speaker-day logistics and event rooms.'
   }
 ]
 
 // Alphabetical by last name, so the order implies no ranking.
 export const ASSOCIATES = [
   {
+    slug: 'allegra-chen',
     name: 'Yifeng (Allegra) Chen',
     role: 'Research associate',
     photo: '/headshots/allegra-chen.jpg',
-    bio: 'Computer Science and Applied Mathematics undergraduate at USC. Built a low-cost fNIRS system for mental health applications; interested in turning computational research into accessible clinical tools.'
+    bio: 'Computer Science and Applied Mathematics undergraduate at USC. Built a low-cost fNIRS system for mental health applications; interested in turning computational research into accessible clinical tools.',
+    work: [
+      {
+        title: 'Question types',
+        body: 'Whether slower answering in depression is general or specific to questions about positive experiences, and whether it tracks anhedonia more than low mood. Member, with Isadora Vazquez Pinheiro.'
+      }
+    ]
   },
   {
+    slug: 'dora-xiang',
     name: 'Yiming (Dora) Xiang',
     role: 'Research associate',
     initials: 'DX',
     bio: 'Computational Neuroscience junior at USC. Co-author of the ClinicalWhisper preprint.',
-    href: 'https://www.linkedin.com/in/yiming-dora-xiang-bbbb4b230/'
+    papers: [
+      {
+        title: PREPRINT_TITLE,
+        meta: 'Zhou, Wu, Xiang and Itti. Preprint on bioRxiv, 2026',
+        href: PREPRINT_URL
+      },
+      { title: DOPAMINERGIC_VOICE, meta: 'Poster with Lily Wu. NeuroTech @ Berkeley, May 2026' },
+      {
+        title: DOPAMINERGIC_VOICE,
+        meta: 'Poster with Peter Zhou and Lily Wu. Undergraduate symposium, April 2026'
+      }
+    ],
+    contact: { linkedin: 'https://www.linkedin.com/in/yiming-dora-xiang-bbbb4b230/' }
   },
   {
+    slug: 'tony-yu',
     name: 'Jinghao (Tony) Yu',
     role: 'Research associate',
     photo: '/headshots/tony-yu.jpg',
-    bio: 'Applied Mathematics and Data Science undergraduate at USC. Works on AI evaluation and probabilistic modeling, with projects in psychological assessment retrieval.'
+    bio: 'Applied Mathematics and Data Science undergraduate at USC. Works on AI evaluation and probabilistic modeling, with projects in psychological assessment retrieval.',
+    work: [
+      {
+        title: 'Software paper',
+        body: 'Preparing ClinicalWhisper, a speech model adapted for clinical interview audio, for the Journal of Open Source Software. Team lead, with Chengdong (Peter) Zhou.',
+        links: [
+          { label: 'Archive on Zenodo', href: 'https://doi.org/10.5281/zenodo.20559786' },
+          { label: 'Pipeline on GitHub', href: 'https://github.com/czhou732/Clinical-Whisper-Pipeline' }
+        ]
+      }
+    ]
   }
 ]
+
+export const PEOPLE = [...OFFICERS, ...ASSOCIATES]
 
 // Advisors back the group; they do not run it, so they are listed apart from
 // the team. No affiliation lines, no photos. Rows link only where a personal
@@ -97,31 +199,6 @@ export const ADVISORS = [
     name: 'Phil Newsome',
     role: 'Graduate advisor',
     href: null
-  }
-]
-
-export const NORTH_STAR = [
-  'Peer-reviewed research published with student members leading the work.',
-  'At least one open pipeline a clinical researcher could take from paper to prototype without asking us for anything.',
-  'A recognized student hub for computational psychiatry, with a pipeline that outlasts any single cohort.',
-  'Members who go on to top PhD programs, NIH intramural positions, and industry research roles.'
-]
-
-export const PILLARS = [
-  {
-    kicker: 'Projects',
-    title: 'Original research',
-    body: 'Three member teams work on speech in clinical interviews: segment selection, question types, and the ClinicalWhisper software paper. Members join an existing team or pitch their own.'
-  },
-  {
-    kicker: 'Curriculum',
-    title: 'Journal club',
-    body: 'A twenty-paper sequence taking undergraduates from reinforcement learning and active inference through to reading and writing primary literature.'
-  },
-  {
-    kicker: 'Series',
-    title: 'Speaker series',
-    body: 'Biweekly technical talks with principal investigators and postdocs from the NIMH and leading research institutions. Recorded, with consent, as a podcast.'
   }
 ]
 

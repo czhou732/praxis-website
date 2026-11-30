@@ -53,7 +53,7 @@ function EpisodeCard({ ep, large }) {
         </div>
       </div>
       <span className="relative z-10 min-w-0 flex-1">
-        <span className="block font-mono text-[0.62rem] uppercase tracking-[0.13em] text-muted">
+        <span className="block font-sans text-[0.85rem] tracking-normal text-muted">
           Ep. {ep.ep} · PRAXIS
         </span>
         <span className={`mt-1 block truncate font-serif leading-tight text-ink transition-colors group-hover:text-cool ${large ? 'text-[1.15rem]' : 'text-[1.02rem]'}`}>
@@ -94,11 +94,11 @@ export default function Podcast() {
             href={SHOW.showUrl}
             target="_blank"
             rel="noopener"
-            className="border-b border-cool/40 pb-0.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-cool no-underline transition-colors hover:border-cool"
+            className="border-b border-cool/40 pb-0.5 font-sans text-[0.85rem] tracking-normal text-cool no-underline transition-colors hover:border-cool"
           >
             Listen on Spotify ↗
           </a>
-          <span className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted">
+          <span className="font-sans text-[0.85rem] tracking-normal text-muted">
             Apple Podcasts · RSS · coming soon
           </span>
         </div>
@@ -112,7 +112,7 @@ export default function Podcast() {
           <p className="mt-4 max-w-[62ch] text-[0.95rem] text-ink-2">
             {latest.description}
           </p>
-          <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2 font-sans text-[0.85rem] tracking-normal text-muted">
             <span>{latest.date}</span>
             <span>Episode {latest.ep}</span>
           </div>
@@ -150,7 +150,7 @@ export default function Podcast() {
             <span className="font-serif text-[1.35rem] tracking-[-0.012em] transition-colors group-hover:text-cool">
               {SHOW.host.name}
             </span>
-            <span className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted">
+            <span className="font-sans text-[0.85rem] tracking-normal text-muted">
               {SHOW.host.role} <span aria-hidden="true">↗</span>
             </span>
           </a>

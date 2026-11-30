@@ -10,7 +10,7 @@ import { existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createElement } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
+import { renderToString } from 'react-dom/server'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ssrEntry = resolve(root, 'dist-ssr/prerender-entry.js')
@@ -31,7 +31,7 @@ for (const [route, Component] of Object.entries(ROUTES)) {
   }
 
   const html = await readFile(file, 'utf8')
-  const markup = renderToStaticMarkup(createElement(Component))
+  const markup = renderToString(createElement(Component))
 
   if (!html.includes('<div id="root"></div>')) {
     console.error(`prerender: no empty #root found in ${route}`)

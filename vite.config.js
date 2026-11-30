@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
+import { PEOPLE } from './src/data/site.js'
 
 const page = (path) => fileURLToPath(new URL(path, import.meta.url))
 
@@ -16,6 +17,8 @@ export const PAGES = {
   events: './events/index.html',
   podcast: './podcast/index.html',
   people: './people/index.html',
+  // One page per person at /people/<slug>/
+  ...Object.fromEntries(PEOPLE.map((p) => [`person-${p.slug}`, `./people/${p.slug}/index.html`])),
   '404': './404.html'
 }
 
