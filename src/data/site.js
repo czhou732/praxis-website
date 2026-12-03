@@ -146,26 +146,6 @@ export const ASSOCIATES = [
     ]
   },
   {
-    slug: 'dora-xiang',
-    name: 'Yiming (Dora) Xiang',
-    role: 'Research associate',
-    initials: 'DX',
-    bio: 'Computational Neuroscience junior at USC. Co-author of the ClinicalWhisper preprint.',
-    papers: [
-      {
-        title: PREPRINT_TITLE,
-        meta: 'Zhou, Wu, Xiang and Itti. Preprint on bioRxiv, 2026',
-        href: PREPRINT_URL
-      },
-      { title: DOPAMINERGIC_VOICE, meta: 'Poster with Lily Wu. NeuroTech @ Berkeley, May 2026' },
-      {
-        title: DOPAMINERGIC_VOICE,
-        meta: 'Poster with Peter Zhou and Lily Wu. Undergraduate symposium, April 2026'
-      }
-    ],
-    contact: { linkedin: 'https://www.linkedin.com/in/yiming-dora-xiang-bbbb4b230/' }
-  },
-  {
     slug: 'tony-yu',
     name: 'Jinghao (Tony) Yu',
     role: 'Research associate',
